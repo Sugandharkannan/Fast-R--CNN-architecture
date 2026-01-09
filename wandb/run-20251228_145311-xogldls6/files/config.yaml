@@ -1,0 +1,68 @@
+_wandb:
+    value:
+        cli_version: 0.23.1
+        e:
+            eqccna7k1am28w9ftpam5ubrf9wceeqc:
+                codePath: train.py
+                codePathLocal: train.py
+                cpu_count: 10
+                cpu_count_logical: 12
+                cudaVersion: "12.7"
+                disk:
+                    /:
+                        total: "510988906496"
+                        used: "478726635520"
+                email: ksugandhar123@gmail.com
+                executable: C:\Users\ACER\anaconda3\envs\inf_env\python.exe
+                gpu: NVIDIA GeForce RTX 2050
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Ampere
+                      cudaCores: 2048
+                      memoryTotal: "4294967296"
+                      name: NVIDIA GeForce RTX 2050
+                      uuid: GPU-c3f31020-beb7-709b-aba4-4d34bef2e33a
+                host: sugandhar
+                memory:
+                    total: "16869351424"
+                os: Windows-10-10.0.26200-SP0
+                program: C:\Users\ACER\Downloads\fast\train.py
+                python: CPython 3.10.19
+                root: C:\Users\ACER\Downloads\fast
+                startedAt: "2025-12-28T09:23:11.421719Z"
+                writerId: eqccna7k1am28w9ftpam5ubrf9wceeqc
+        m: []
+        python_version: 3.10.19
+        t:
+            "1":
+                - 1
+                - 41
+            "2":
+                - 1
+                - 41
+            "3":
+                - 16
+            "4": 3.10.19
+            "5": 0.23.1
+            "8":
+                - 3
+            "12": 0.23.1
+            "13": windows-amd64
+batch_size:
+    value: 4
+device:
+    value: cuda
+learning_rate:
+    value: 0.005
+mixed_precision:
+    value: true
+momentum:
+    value: 0.9
+num_classes:
+    value: 16
+num_epochs:
+    value: 10
+torch_compile:
+    value: true
+weight_decay:
+    value: 0.0005

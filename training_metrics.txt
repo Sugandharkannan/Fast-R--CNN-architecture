@@ -1,0 +1,47 @@
+============================================================
+Training Metrics Summary
+============================================================
+
+Model saved to: C:\Users\ACER\Downloads\fast\weights\faster_rcnn_human_animal.pth
+Training samples: 1754
+Validation samples: 669
+Total epochs: 10
+Batch size: 4
+Mixed Precision (AMP): True
+
+============================================================
+Training Loss History
+============================================================
+Epoch 1: 0.169396
+Epoch 2: 0.121205
+Epoch 3: 0.094710
+Epoch 4: 0.078051
+Epoch 5: 0.068259
+Epoch 6: 0.060396
+Epoch 7: 0.055576
+Epoch 8: 0.048544
+
+============================================================
+Validation Loss History
+============================================================
+Epoch 3: 0.148461
+Epoch 6: 0.105051
+Epoch 9: 0.094149
+Epoch 10: 0.090584
+
+============================================================
+mAP Scores History
+============================================================
+Epoch 10: 0.862951
+
+============================================================
+Summary Statistics
+============================================================
+Best Training Loss: 0.048544 (Epoch 8)
+Final Training Loss: 0.048544
+Best Validation Loss: 0.090584
+Final Validation Loss: 0.090584
+Best mAP: 0.862951
+Final mAP: 0.862951
+Average Epoch Time: 462.68s
+Total Training Time: 3701.44s (61.69 minutes)

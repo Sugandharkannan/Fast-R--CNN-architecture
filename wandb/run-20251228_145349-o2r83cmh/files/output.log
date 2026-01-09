@@ -1,0 +1,86 @@
+WandB initialized successfully
+Batch size: 4 (train), 2 (val)
+DataLoader workers: 0
+Training samples: 2370
+Validation samples: 669
+Train loader batches: 592
+Using torch.compile for faster training...
+C:\Users\ACER\Downloads\fast\train.py:250: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = GradScaler() if use_amp else None
+Using Mixed Precision Training (AMP) for 2x speedup
+
+Epoch 1/10 started
+  Processing batch 1/592...
+C:\Users\ACER\Downloads\fast\train.py:299: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast():
+W1228 14:53:57.593000 31196 site-packages\torch\_dynamo\variables\tensor.py:913] [0/0] Graph break from `Tensor.item()`, consider setting:
+W1228 14:53:57.593000 31196 site-packages\torch\_dynamo\variables\tensor.py:913] [0/0]     torch._dynamo.config.capture_scalar_outputs = True
+W1228 14:53:57.593000 31196 site-packages\torch\_dynamo\variables\tensor.py:913] [0/0] or:
+W1228 14:53:57.593000 31196 site-packages\torch\_dynamo\variables\tensor.py:913] [0/0]     env TORCHDYNAMO_CAPTURE_SCALAR_OUTPUTS=1
+W1228 14:53:57.593000 31196 site-packages\torch\_dynamo\variables\tensor.py:913] [0/0] to include these operations in the captured graph.
+W1228 14:53:57.593000 31196 site-packages\torch\_dynamo\variables\tensor.py:913] [0/0]
+W1228 14:53:57.593000 31196 site-packages\torch\_dynamo\variables\tensor.py:913] [0/0] Graph break: from user code at:
+W1228 14:53:57.593000 31196 site-packages\torch\_dynamo\variables\tensor.py:913] [0/0]   File "C:\Users\ACER\anaconda3\envs\inf_env\lib\site-packages\torchvision\models\detection\generalized_rcnn.py", line 83, in forward
+W1228 14:53:57.593000 31196 site-packages\torch\_dynamo\variables\tensor.py:913] [0/0]     images, targets = self.transform(images, targets)
+W1228 14:53:57.593000 31196 site-packages\torch\_dynamo\variables\tensor.py:913] [0/0]   File "C:\Users\ACER\anaconda3\envs\inf_env\lib\site-packages\torchvision\models\detection\transform.py", line 142, in forward
+W1228 14:53:57.593000 31196 site-packages\torch\_dynamo\variables\tensor.py:913] [0/0]     image, target_index = self.resize(image, target_index)
+W1228 14:53:57.593000 31196 site-packages\torch\_dynamo\variables\tensor.py:913] [0/0]   File "C:\Users\ACER\anaconda3\envs\inf_env\lib\site-packages\torchvision\models\detection\transform.py", line 188, in resize
+W1228 14:53:57.593000 31196 site-packages\torch\_dynamo\variables\tensor.py:913] [0/0]     size = self.torch_choice(self.min_size)
+W1228 14:53:57.593000 31196 site-packages\torch\_dynamo\variables\tensor.py:913] [0/0]   File "C:\Users\ACER\anaconda3\envs\inf_env\lib\site-packages\torchvision\models\detection\transform.py", line 176, in torch_choice
+W1228 14:53:57.593000 31196 site-packages\torch\_dynamo\variables\tensor.py:913] [0/0]     index = int(torch.empty(1).uniform_(0.0, float(len(k))).item())
+W1228 14:53:57.593000 31196 site-packages\torch\_dynamo\variables\tensor.py:913] [0/0]
+W1228 14:53:57.593000 31196 site-packages\torch\_dynamo\variables\tensor.py:913] [0/0]
+
+❌ Error during training at epoch 1, batch 1:
+Error type: TritonMissing
+Error message: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+Traceback (most recent call last):
+  File "C:\Users\ACER\Downloads\fast\train.py", line 300, in main
+    loss_dict = model(images, targets)
+  File "C:\Users\ACER\anaconda3\envs\inf_env\lib\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "C:\Users\ACER\anaconda3\envs\inf_env\lib\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\ACER\anaconda3\envs\inf_env\lib\site-packages\torch\_dynamo\eval_frame.py", line 663, in _fn
+    raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+  File "C:\Users\ACER\anaconda3\envs\inf_env\lib\site-packages\torch\_inductor\scheduler.py", line 3957, in create_backend
+    raise TritonMissing(inspect.currentframe())
+torch._inductor.exc.TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+Traceback (most recent call last):
+  File "C:\Users\ACER\Downloads\fast\train.py", line 431, in <module>
+    main()
+  File "C:\Users\ACER\Downloads\fast\train.py", line 300, in main
+    loss_dict = model(images, targets)
+  File "C:\Users\ACER\anaconda3\envs\inf_env\lib\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "C:\Users\ACER\anaconda3\envs\inf_env\lib\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\ACER\anaconda3\envs\inf_env\lib\site-packages\torch\_dynamo\eval_frame.py", line 663, in _fn
+    raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+  File "C:\Users\ACER\anaconda3\envs\inf_env\lib\site-packages\torch\_inductor\scheduler.py", line 3957, in create_backend
+    raise TritonMissing(inspect.currentframe())
+torch._inductor.exc.TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+Traceback (most recent call last):
+  File "C:\Users\ACER\Downloads\fast\train.py", line 431, in <module>
+    main()
+  File "C:\Users\ACER\Downloads\fast\train.py", line 300, in main
+    loss_dict = model(images, targets)
+  File "C:\Users\ACER\anaconda3\envs\inf_env\lib\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "C:\Users\ACER\anaconda3\envs\inf_env\lib\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\ACER\anaconda3\envs\inf_env\lib\site-packages\torch\_dynamo\eval_frame.py", line 663, in _fn
+    raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+  File "C:\Users\ACER\anaconda3\envs\inf_env\lib\site-packages\torch\_inductor\scheduler.py", line 3957, in create_backend
+    raise TritonMissing(inspect.currentframe())
+torch._inductor.exc.TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
